@@ -5,30 +5,33 @@ import 'package:networsys_task/services/storage_services.dart';
 
 class SplashController extends GetxController {
   @override
-  void onInit() {
-    super.onInit();
-    _checkAuth();
+  void onReady() {
+    super.onReady();
+    debugPrint("Splash: onReady triggered");
+    _navigateToNext();
   }
 
-  void _checkAuth() async {
-    // 3 second wait for splash animation
+  void _navigateToNext() async {
+    // Thoda delay taaki logo dikhe
     await Future.delayed(const Duration(seconds: 3));
     
     try {
-      // Direct access to storage service
+      debugPrint("Splash: Checking storage...");
       final storage = Get.find<StorageServices>();
       final token = storage.getToken();
       
-      debugPrint("Auth Token: $token");
+      debugPrint("Splash: Token found -> $token");
 
       if (token != null && token.isNotEmpty) {
+        debugPrint("Splash: Going to Home");
         Get.offAllNamed(AppRoutes.home);
       } else {
+        debugPrint("Splash: Going to Login");
         Get.offAllNamed(AppRoutes.login);
       }
     } catch (e) {
-      debugPrint("Splash Navigation Error: $e");
-      // Fallback to login if something goes wrong
+      debugPrint("Splash Error: $e");
+      // Fallback: Agar service na mile to bhi login par bhej do
       Get.offAllNamed(AppRoutes.login);
     }
   }
